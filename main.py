@@ -17,7 +17,15 @@ ENTRY = (
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
+def validate_entry(text: str) -> None:
+    """One sentence, one line, at most 25 words."""
+    assert text.count(".") == 1 and text.endswith("."), "entry must be one sentence"
+    assert "\n" not in text and "\r" not in text, "entry must be a single line"
+    assert len(text.split()) <= 25, "entry must be at most 25 words"
+
+
 def main() -> int:
+    validate_entry(ENTRY)
     # The entry is exactly one sentence: a single period, at the end.
     assert ENTRY.count(".") == 1 and ENTRY.endswith("."), "entry must be one sentence"
     assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be a single line"
@@ -25,7 +33,7 @@ def main() -> int:
     data = ENTRY.encode("utf-8")
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_bytes(data)
-    sys.stdout.write(ENTRY + "\n")
+    sys.stdout.write(f"({len(ENTRY)} chars) " + ENTRY + "\n")
     return 0
 
 
